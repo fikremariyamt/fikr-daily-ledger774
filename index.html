@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የዕለት ተዕለት የንግድ መዝገቢያ ፖርታል</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #16a085;
+            --success-color: #27ae60;
+            --danger-color: #c0392b;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #eef2f3;
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Auth Section Styling */
+        .auth-container {
+            max-width: 400px;
+            width: 90%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .auth-toggle {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .auth-toggle span {
+            cursor: pointer;
+            font-weight: bold;
+            color: #7f8c8d;
+            padding-bottom: 5px;
+        }
+
+        .auth-toggle span.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* Main Workspace Styling */
+        .container {
+            display: none; 
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .user-bar {
+            background-color: #fff;
+            padding: 10px 20px;
+            margin: 10px 20px 0 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .logout-btn {
+            background-color: var(--danger-color);
+            padding: 5px 15px;
+            font-size: 14px;
+            width: auto;
+        }
+
+        .form-section {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .data-section {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card.sales { border-top-color: var(--secondary-color); }
+        .card.expenses { border-top-color: var(--danger-color); }
+        .card.profit { border-top-color: var(--success-color); }
+
+        .card h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .card .amount {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #117a65;
+        }
+
+        .backup-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .backup-section select, .backup-section input[type="file"] {
+            width: auto;
+        }
+
+        .btn-action {
+            background-color: var(--primary-color);
+            width: auto;
+            padding: 10px 15px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .type-sales { color: var(--success-color); font-weight: bold; }
+        .type-expenses { color: var(--danger-color); font-weight: bold; }
+
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            width: auto;
+        }
+
+        @media (max-width: 900px) {
+            .container { flex-direction: column; }
+            .cards-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>የዕለት ተዕለት የንግድ መዝገቢያ ፖርታል</h1>
+    </header>
+
+    <div class="auth-container" id="authContainer">
+        <div class="auth-toggle">
+            <span id="loginToggle" class="active" onclick="switchAuth('login')">ግባ (Login)</span>
+            <span id="registerToggle" onclick="switchAuth('register')">ተመዝገብ (Sign Up)</span>
+        </div>
+        <h3 id="authTitle" style="margin-bottom: 15px; text-align: center;">መለያህ ውስጥ ግባ</h3>
+        
+        <!-- የመግቢያ እና የምዝገባ ፎርም -->
+        <form id="authForm">
+            <div class="form-group">
+                <label for="authUsername">የመጠቃሚያ ስም (Username)</label>
+                <input type="text" id="authUsername" required>
+            </div>
+            <div class="form-group" id="phoneGroup" style="display: none;">
+                <label for="authPhone">የስልክ ቁጥር (ከተገቢው የሃገር ኮድ ጋር ለምሳሌ፡ +2519xxxxxxxx)</label>
+                <input type="tel" id="authPhone" placeholder="+2519xxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label for="authPassword">የይለፍ ቃል (Password)</label>
+                <input type="password" id="authPassword" required>
+            </div>
+            <button type="submit" id="authSubmitBtn">ግባ</button>
+        </form>
+
+        <!-- እውነተኛ የኤስኤምኤስ ማረጋገጫ ፎርም -->
+        <form id="verificationForm" style="display: none; margin-top: 20px; border-top: 2px dashed #ccc; padding-top: 15px;">
+            <h4 style="text-align: center; margin-bottom: 10px; color: var(--secondary-color);">የስልክ ቁጥር ማረጋገጫ</h4>
+            <p id="verificationMsg" style="font-size: 13px; text-align: center; margin-bottom: 10px; color: #555;"></p>
+            <div class="form-group">
+                <label for="verificationCode">የማረጋገጫ ኮድ (OTP)</label>
+                <input type="text" id="verificationCode" maxlength="6" placeholder="xxxxxx" required>
+            </div>
+            <button type="submit" style="background-color: var(--success-color);">ኮዱን አረጋግጥ</button>
+        </form>
+    </div>
+
+    <div class="user-bar" id="userBar" style="display: none;">
+        <div>እንኳን ደህና መጣህ፣ <strong id="currentUserName">ተጠቃሚ</strong>!</div>
+        <button class="logout-btn" onclick="logout()">ውጣ (Logout)</button>
+    </div>
+
+    <div class="container" id="mainWorkspace">
+        <!-- እዚህ ጋር የቀድሞው የሌጀር ፎርም እና ሰንጠረዥ አለ... -->
+        <div class="form-section">
+            <h2>አዲስ መዝገብ ያስገቡ</h2>
+            <form id="ledgerForm">
+                <div class="form-group">
+                    <label for="date">ቀን</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="type">የመዝገብ አይነት</label>
+                    <select id="type" required>
+                        <option value="sales">ሽያጭ (Income)</option>
+                        <option value="expenses">ወጪ (Expense)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">የምክንያት ዝርዝር</label>
+                    <input type="text" id="description" placeholder="ለምሳሌ፡ የዕቃ ሽያጭ..." required>
+                </div>
+                <div class="form-group">
+                    <label for="amount">የገንዘብ መጠን (ETB)</label>
+                    <input type="number" id="amount" min="0.01" step="0.01" placeholder="0.00" required>
+                </div>
+                <button type="submit">ይመዝግቡ</button>
+            </form>
+        </div>
+
+        <div class="data-section">
+            <div class="backup-section">
+                <div>
+                    <label style="display:inline; margin-right:5px;">በወር አውርድ፡</label>
+                    <select id="downloadMonthSelect"></select>
+                    <button class="btn-action" onclick="downloadMonthlyLedger()">አውርድ (Download)</button>
+                </div>
+                <div style="border-left: 1px solid #ccc; padding-left: 10px;">
+                    <label style="display:block; font-size:12px;">መዝገብ መጫኛ፡</label>
+                    <input type="file" id="uploadFile" accept=".json" onchange="uploadLedger(event)">
+                </div>
+            </div>
+
+            <div class="cards-container">
+                <div class="card sales"><h3>ጠቅላላ ሽያጭ</h3><div class="amount" id="totalSales">0.00 ብር</div></div>
+                <div class="card expenses"><h3>ጠቅላላ ወጪ</h3><div class="amount" id="totalExpenses">0.00 ብር</div></div>
+                <div class="card profit"><h3>የተጣራ ትርፍ</h3><div class="amount" id="netProfit">0.00 ብር</div></div>
+            </div>
+
+            <div class="table-container">
+                <h2>የመዝገቦች ዝርዝር</h2>
+                <table>
+                    <thead><tr><th>ቀን</th><th>አይነት</th><th>ምክንያት</th><th>የገንዘብ መጠን</th><th>ድርጊት</th></tr></thead>
+                    <tbody id="ledgerBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // *** የ TWILIO መረጃዎችን እዚህ ያስገቡ ***
+        const TWILIO_ACCOUNT_SID = 'የእርስዎ_ACCOUNT_SID_እዚህ_ይግባ';
+        const TWILIO_AUTH_TOKEN = 'የእርስዎ_AUTH_TOKEN_እዚህ_ይግባ';
+        const TWILIO_PHONE_NUMBER = 'የእርስዎ_TWILIO_የስልክ_ቁጥር_እዚህ_ይግባ';
+
+        document.getElementById('date').valueAsDate = new Date();
+
+        let authMode = 'login';
+        let currentUser = null;
+        let pendingUser = null; 
+        let generatedCode = null; 
+        let userTransactions = [];
+
+        function switchAuth(mode) {
+            authMode = mode;
+            document.getElementById('loginToggle').classList.toggle('active', mode === 'login');
+            document.getElementById('registerToggle').classList.toggle('active', mode === 'register');
+            document.getElementById('authTitle').innerText = mode === 'login' ? 'መለያህ ውስጥ ግባ' : 'አዲስ አካውንት ፍጠር';
+            document.getElementById('authSubmitBtn').innerText = mode === 'login' ? 'ግባ' : 'ተመዝገብ';
+            
+            const phoneGroup = document.getElementById('phoneGroup');
+            if (mode === 'register') {
+                phoneGroup.style.display = 'block';
+                document.getElementById('authPhone').setAttribute('required', 'true');
+            } else {
+                phoneGroup.style.display = 'none';
+                document.getElementById('authPhone').removeAttribute('required');
+            }
+            document.getElementById('verificationForm').style.display = 'none';
+        }
+
+        // እውነተኛ ኤስኤምኤስ የሚልከው ፈንክሽን
+        async function sendRealSMS(targetPhone, code) {
+            const url = `https://api.twilio.com/2010-04-01/Accounts/${TWILIO_ACCOUNT_SID}/Messages.json`;
+            
+            const formData = new URLSearchParams();
+            formData.append('To', targetPhone);
+            formData.append('From', TWILIO_PHONE_NUMBER);
+            formData.append('Body', `የፖርታሉ ማረጋገጫ ኮድዎ፡ ${code} ነው። ማንም እንዳያየው ይጠንቀቁ።`);
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Basic ' + btoa(TWILIO_ACCOUNT_SID + ':' + TWILIO_AUTH_TOKEN),
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alert('የማረጋገጫ መልዕክት በተሳካ ሁኔታ ወደ ስልክዎ ተልኳል!');
+                    return true;
+                } else {
+                    const errData = await response.json();
+                    alert('ኤስኤምኤስ መላክ አልተቻለም፡ ' + errData.message);
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error sending SMS:', error);
+                alert('የኔትወርክ ስህተት አጋጥሟል። እባክዎ የTwilio API መረጃዎችን በትክክል መሙላትዎን ያረጋግጡ።');
+                return false;
+            }
+        }
+
+        document.getElementById('authForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('authUsername').value.trim().toLowerCase();
+            const password = document.getElementById('authPassword').value;
+
+            let users = JSON.parse(localStorage.getItem('portal_users')) || {};
+
+            if (authMode === 'register') {
+                const phone = document.getElementById('authPhone').value.trim();
+                if (users[username]) {
+                    alert('ይህ የመጠቀሚያ ስም ቀድሞ ተይዟል!');
+                    return;
+                }
+                users[username] = { password: password, phone: phone };
+                localStorage.setItem('portal_users', JSON.stringify(users));
+                alert('በስኬት ተመዝግበሃል! አሁን መግባት ትችላለህ።');
+                switchAuth('login');
+            } else {
+                // መግቢያ (Login)
+                const userData = users[username];
+                if (userData && (userData === password || userData.password === password)) {
+                    pendingUser = username;
+                    const userPhone = userData.phone || "+2519xxxxxxxx"; // በምዝገባ ወቅት የተያዘው ቁጥር
+                    
+                    // ባለ 6 አሃዝ እውነተኛ የዘፈቀደ ኮድ መፍጠር
+                    generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
+                    
+                    document.getElementById('authSubmitBtn').innerText = 'በመላክ ላይ...';
+                    document.getElementById('authSubmitBtn').disabled = true;
+
+                    // እውነተኛ ኤስኤምኤስ መላክ
+                    const smsSent = await sendRealSMS(userPhone, generatedCode);
+
+                    document.getElementById('authSubmitBtn').innerText = 'ግባ';
+                    document.getElementById('authSubmitBtn').disabled = false;
+
+                    if (smsSent) {
+                        document.getElementById('verificationMsg').innerText = `ባለ 6 አሃዝ ኮድ ወደ ቁጥር ${userPhone} ተልኳል።`;
+                        document.getElementById('verificationForm').style.display = 'block';
+                        document.getElementById('verificationCode').focus();
+                    }
+                } else {
+                    alert('የተሳሳተ የተጠቃሚ ስም ወይም የይለፍ ቃል!');
+                }
+            }
+        });
+
+        document.getElementById('verificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const inputCode = document.getElementById('verificationCode').value.trim();
+
+            if (inputCode === generatedCode) {
+                currentUser = pendingUser;
+                pendingUser = null;
+                generatedCode = null;
+
+                document.getElementById('authContainer').style.display = 'none';
+                document.getElementById('userBar').style.display = 'flex';
+                document.getElementById('mainWorkspace').style.display = 'flex';
+                document.getElementById('currentUserName').innerText = currentUser;
+                
+                userTransactions = JSON.parse(localStorage.getItem('tx_' + currentUser)) || [];
+                populateMonthFilter();
+                updateUI();
+                
+                document.getElementById('verificationForm').reset();
+                document.getElementById('verificationForm').style.display = 'none';
+            } else {
+                alert('የተሳሳተ የማረጋገጫ ኮድ!');
+            }
+        });
+
+        function logout() {
+            currentUser = null;
+            userTransactions = [];
+            document.getElementById('authContainer').style.display = 'block';
+            document.getElementById('userBar').style.display = 'none';
+            document.getElementById('mainWorkspace').style.display = 'none';
+            document.getElementById('authForm').reset();
+            document.getElementById('verificationForm').style.display = 'none';
+        }
+
+        // የሌጀር UI ማሻሻያ ስክሪፕቶች... (updateUI, deleteTransaction, saveData, ወዘተ ከቀድሞው ጋር ተመሳሳይ ናቸው)
+        function updateUI() {
+            const tbody = document.getElementById('ledgerBody');
+            tbody.innerHTML = '';
+            let totalSalesAmount = 0, totalExpensesAmount = 0;
+            userTransactions.sort((a,b) => new Date(b.date) - new Date(a.date));
+            userTransactions.forEach((tx, index) => {
+                const row = document.createElement('tr');
+                const typeText = tx.type === 'sales' ? 'ሽያጭ' : 'ወጪ';
+                const typeClass = tx.type === 'sales' ? 'type-sales' : 'type-expenses';
+                row.innerHTML = `<td>${tx.date}</td><td class="${typeClass}">${typeText}</td><td>${tx.description}</td><td>${tx.amount.toFixed(2)} ብር</td><td><button class="delete-btn" onclick="deleteTransaction(${index})">ሰርዝ</button></td>`;
+                tbody.appendChild(row);
+                if (tx.type === 'sales') totalSalesAmount += tx.amount; else totalExpensesAmount += tx.amount;
+            });
+            const netProfitAmount = totalSalesAmount - totalExpensesAmount;
+            document.getElementById('totalSales').innerText = `${totalSalesAmount.toFixed(2)} ብር`;
+            document.getElementById('totalExpenses').innerText = `${totalExpensesAmount.toFixed(2)} ብር`;
+            const profitCard = document.getElementById('netProfit');
+            profitCard.innerText = `${netProfitAmount.toFixed(2)} ብር`;
+            profitCard.style.color = netProfitAmount < 0 ? '#c0392b' : '#27ae60';
+        }
+
+        document.getElementById('ledgerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const date = document.getElementById('date').value;
+            const type = document.getElementById('type').value;
+            const description = document.getElementById('description').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            userTransactions.push({ date, type, description, amount });
+            saveData(); populateMonthFilter(); updateUI();
+            document.getElementById('description').value = ''; document.getElementById('amount').value = '';
+        });
+
+        function deleteTransaction(index) { if(confirm("ይህንን መዝገብ መሰረዝ ትፈልጋለህ?")) { userTransactions.splice(index, 1); saveData(); populateMonthFilter(); updateUI(); } }
+        function saveData() { if(currentUser) localStorage.setItem('tx_' + currentUser, JSON.stringify(userTransactions)); }
+        function populateMonthFilter() {
+            const select = document.getElementById('downloadMonthSelect'); select.innerHTML = ''; let months = new Set();
+            userTransactions.forEach(tx => { if(tx.date) months.add(tx.date.substring(0, 7)); });
+            if(months.size === 0) months.add(new Date().toISOString().substring(0,7));
+            Array.from(months).sort().reverse().forEach(m => { const opt = document.createElement('option'); opt.value = m; opt.innerText = m; select.appendChild(opt); });
+        }
+    </script>
+</body>
+</html>
